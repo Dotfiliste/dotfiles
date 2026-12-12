@@ -255,7 +255,7 @@
       <key code="10"  action="lsgt_x003e" />
 
       <!-- Space bar -->
-      <key code="49"  action="spce_x202f" />
+      <key code="49"  action="spce_x0020" />
 
       <!-- Other keys -->
       <key code="36"  output="&#x000D;" />
@@ -509,7 +509,7 @@
       <key code="10"  output="&#x0010;" />
 
       <!-- Space bar -->
-      <key code="49"  action="spce_x0020" />
+      <key code="49"  action="spce_x00a0" />
 
       <!-- Other keys -->
       <key code="36"  output="&#x000D;" />
@@ -636,7 +636,7 @@
       <key code="10"  output="&#x0010;" />
 
       <!-- Space bar -->
-      <key code="49"  action="spce_x00a0" />
+      <key code="49"  action="spce_x202f" />
 
       <!-- Other keys -->
       <key code="36"  output="&#x000D;" />
