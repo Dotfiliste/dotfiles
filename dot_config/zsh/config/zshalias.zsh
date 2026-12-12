@@ -11,3 +11,4 @@ alias vim="nvim" # Neovim FTW
 alias cd="z"
 alias cdi="zi"
 alias k=kubectl
+alias reset-dns-darwin="sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder"
