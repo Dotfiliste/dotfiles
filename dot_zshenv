@@ -1,7 +1,0 @@
-export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:=${HOME}/.config}
-export ZDOTDIR=${ZDOTDIR:=${XDG_CONFIG_HOME}/zsh}
-export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
-
-export CLICOLOR=1
-export EDITOR=nvim
-export DO_NOT_TRACK=1

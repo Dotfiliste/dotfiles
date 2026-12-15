@@ -8,11 +8,11 @@ SAVEHIST=100000
 
 ### BEGIN OPTIONS ###
 
+setopt EXTENDED_HISTORY # Timestamps
 setopt HIST_EXPIRE_DUPS_FIRST
 setopt HIST_FCNTL_LOCK # Can provide better performance when writing to the history file
 setopt HIST_FIND_NO_DUPS
 setopt HIST_IGNORE_ALL_DUPS
-setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE # Command that start with a whitespace are not stored in the history
 setopt HIST_LEX_WORDS # Treat quoted argument as single words. Can reduce performance on large history file
 setopt HIST_NO_STORE # Do not store the history command in history
@@ -23,13 +23,12 @@ setopt SHARE_HISTORY
 
 # Changing Directories
 
-setopt CDABLE_VARS # Try to expand the expression as if it were preceded by a ~
+setopt AUTO_PUSHD
 setopt PUSHD_IGNORE_DUPS
 
 # Completion
 
 setopt ALWAYS_TO_END
-setopt AUTO_NAME_DIRS # You can set directories paths in variable and access it with ~variable
 setopt GLOB_COMPLETE # Add a menu selecter for globing
 
 # Expansion and Globbing
@@ -64,24 +63,47 @@ bindkey -e
 
 # Completion
 
-zstyle ':completion:*' menu select
+zmodload zsh/complist
+autoload -Uz compinit
+compinit # the dump IS the cache: auto-invalidated on fpath file-count or zsh version change
+# Byte-compile the dump only when it's newer than its .zwc (pattern zcompare/zimfw)
+() {
+    local dump="${ZDOTDIR}/.zcompdump"
+    if [[ -s $dump && ( ! -s $dump.zwc || $dump -nt $dump.zwc ) ]]; then
+        zcompile -R -- "$dump"
+    fi
+}
+
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*:*:*:*:commands' ignored-patterns '_*'
 zstyle ':completion:*' completer _complete
 zstyle ':completion:*' matcher-list '' 'm:{a-z}={A-Za-z}' '+l:|=* r:|=*'
+zstyle ':completion:*' menu select
+zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
+zstyle ':completion:*:warnings' format '%F{red}-- no matches found --%f'
+zstyle ':completion:*:corrections' format '%F{33}-- %d (errors: %e) --%f'
+zstyle ':completion:*:options' auto-description '%.30'
 
-autoload -Uz compinit
-compinit
+bindkey -M menuselect 'h' vi-backward-char
+bindkey -M menuselect 'j' vi-down-line-or-history
+bindkey -M menuselect 'k' vi-up-line-or-history
+bindkey -M menuselect 'l' vi-forward-char
 
 autoload -Uz history-search-end
 zle -N history-beginning-search-backward-end history-search-end
 zle -N history-beginning-search-forward-end history-search-end
 bindkey "^[[A" history-beginning-search-backward-end
 bindkey "^[[B" history-beginning-search-forward-end
+bindkey "^[OA" history-beginning-search-backward-end
+bindkey "^[OB" history-beginning-search-forward-end
+[[ -n $terminfo[kcuu1] ]] && bindkey "$terminfo[kcuu1]" history-beginning-search-backward-end
+[[ -n $terminfo[kcud1] ]] && bindkey "$terminfo[kcud1]" history-beginning-search-forward-end
 
 # Keychain
-eval $(keychain --eval --quiet)
+eval "$(keychain --eval --quiet)"
 
 # Fuzzy Search
 source <(fzf --zsh)
 
 # Zoxide
-eval "$(zoxide init zsh)"
+eval "$(zoxide init zsh --cmd cd)"

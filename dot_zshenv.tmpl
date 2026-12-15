@@ -1,0 +1,20 @@
+export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:=${HOME}/.config}
+export XDG_DATA_HOME=${XDG_DATA_HOME:=${HOME}/.local/share}
+export XDG_STATE_HOME=${XDG_STATE_HOME:=${HOME}/.local/state}
+export XDG_CACHE_HOME=${XDG_CACHE_HOME:=${HOME}/.cache}
+
+export ZDOTDIR=${ZDOTDIR:=${XDG_CONFIG_HOME}/zsh}
+export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
+{{ if eq .chezmoi.os "darwin" }}
+if [[ -d /opt/homebrew/opt/coreutils/libexec/gnubin ]]; then
+    PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
+fi
+{{- end }}
+
+export CLICOLOR=1
+export EDITOR=nvim
+export DO_NOT_TRACK=1
+
+if command -v dircolors >/dev/null; then
+  eval "$(dircolors -b)"    # génère LS_COLORS avec la base GNU par défaut
+fi

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+{{- if eq .chezmoi.os "darwin" }}
+ZEN_PROFILES_PATH="$HOME/Library/Application Support/zen/Profiles"
+MY_USER_JS="$HOME/.config/betterfox/my-user.js"
+{{- else }}
+ZEN_PROFILES_PATH="${XDG_CONFIG_HOME}/zen"
+MY_USER_JS="${XDG_CONFIG_HOME}/betterfox/my-user.js"
+{{- end }}
+
+PROFILE_FOLDER=$(find "$ZEN_PROFILES_PATH" -maxdepth 1 -type d -name '* (release)' -print -quit)
+if [ -z "$PROFILE_FOLDER" ]; then
+    echo "update-betterfox: no Zen '(release)' profile under $ZEN_PROFILES_PATH" >&2
+    exit 1
+fi
+
+DEST="$PROFILE_FOLDER/user.js"
+# XXXXXX en fin de template : requis par le mktemp BSD de macOS, accepté par GNU.
+# Dans le même dossier que DEST : le mv reste un rename atomique.
+TMP=$(mktemp "$PROFILE_FOLDER/user.js.XXXXXX")
+trap 'rm -f "$TMP"' EXIT
+
+curl -fsSL https://raw.githubusercontent.com/yokoffing/Betterfox/main/user.js > "$TMP"
+cat "$MY_USER_JS" >> "$TMP"
+mv "$TMP" "$DEST"

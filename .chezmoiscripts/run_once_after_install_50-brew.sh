@@ -10,6 +10,7 @@ fi
 echo "$0: homebrew found, installing dependencies"
 
 brew bundle --file=/dev/stdin <<EOF
+brew "coreutils"
 brew "fzf"
 brew "keychain"
 brew "neovim"
