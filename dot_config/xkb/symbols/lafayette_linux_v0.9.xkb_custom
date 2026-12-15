@@ -109,7 +109,7 @@ xkb_symbols "lafayette" {
     key <LSGT> {[ less            , greater         , VoidSymbol      , VoidSymbol      , VoidSymbol      , VoidSymbol      ]}; // < >
 
     // Space bar
-    key <SPCE> {[ space           , space           , nobreakspace    , U202F           , U2019           , U2019           ]}; // shift=espace normale ; altgr=insécable U+00A0 ; altgr+shift=fine U+202F
+    key <SPCE> {[ space           , space           , space           , nobreakspace    , U2019           , U2019           ]}; // shift et altgr=espace normale ; altgr+shift=insécable U+00A0 (seule invisible ; U+202F n'est mappée nulle part)
 
     // The AltGr key is an ISO_Level3_Shift:
     include "level3(ralt_switch)"

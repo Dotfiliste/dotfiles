@@ -509,7 +509,7 @@
       <key code="10"  output="&#x0010;" />
 
       <!-- Space bar -->
-      <key code="49"  action="spce_x00a0" />
+      <key code="49"  action="spce_x0020" />
 
       <!-- Other keys -->
       <key code="36"  output="&#x000D;" />
@@ -636,7 +636,7 @@
       <key code="10"  output="&#x0010;" />
 
       <!-- Space bar -->
-      <key code="49"  action="spce_x202f" />
+      <key code="49"  action="spce_x00a0" />
 
       <!-- Other keys -->
       <key code="36"  output="&#x000D;" />
@@ -1535,26 +1535,6 @@
     </action>
     <action id="spce_x00a0">
       <when state="none"       output="&#x00a0;" />
-      <when state="1dk"        output="’" />
-      <when state="grave"      output="`" />
-      <when state="acute"      output="'" />
-      <when state="doubleacute" output="”" />
-      <when state="circumflex" output="^" />
-      <when state="caron"      output="ˇ" />
-      <when state="breve"      output="˘" />
-      <when state="tilde"      output="~" />
-      <when state="macron"     output="¯" />
-      <when state="diaeresis"  output="&#x0022;" />
-      <when state="abovering"  output="˚" />
-      <when state="cedilla"    output="¸" />
-      <when state="belowcomma" output="," />
-      <when state="ogonek"     output="˛" />
-      <when state="stroke"     output="/" />
-      <when state="abovedot"   output="˙" />
-      <when state="currency"   output="¤" />
-    </action>
-    <action id="spce_x202f">
-      <when state="none"       output="&#x202f;" />
       <when state="1dk"        output="’" />
       <when state="grave"      output="`" />
       <when state="acute"      output="'" />
